@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>READAI - Literary Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&family=Inter:wght@400;700;900&display=swap');
+
+        :root {
+            --primary: #0f172a;
+            --accent: #2563eb;
+            --bg-doc: #f0ede5; 
+            --ink: #1a1a1a;
+            --page-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.12), 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-doc);
+            margin: 0;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* --- LITERARY TEXT ENGINE --- */
+        .textLayer {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            opacity: 1;
+            line-height: 1;
+            pointer-events: none;
+            font-family: serif; 
+            /* Optimize for selection and extension detection */
+            text-rendering: geometricPrecision;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .textLayer span {
+            color: transparent !important; 
+            position: absolute;
+            white-space: pre;
+            cursor: text;
+            transform-origin: 0% 0%;
+            pointer-events: auto !important;
+            user-select: text;
+            display: inline-block;
+            visibility: visible;
+        }
+
+        .textLayer ::selection {
+            background: rgba(37, 99, 235, 0.25);
+            color: transparent;
+        }
+
+        .page-container {
+            contain: layout size;
+            background: #fffefb;
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        canvas {
+            display: block;
+            /* High-fidelity crisp rendering */
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: crisp-edges;
+            filter: contrast(1.18) brightness(0.94) saturate(1.1);
+        }
+
+        @keyframes inkFlow {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ink-fade {
+            animation: inkFlow 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Dictionary Animations */
+        @keyframes popIn {
+            from { opacity: 0; transform: translate(-50%, -10px) scale(0.97); }
+            to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        @keyframes popInTop {
+            from { opacity: 0; transform: translate(-50%, calc(-100% + 10px)) scale(0.97); }
+            to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+        }
+        
+        .pop-in {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .pop-in.-translate-y-full {
+            animation: popInTop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* SHARP & BOLD DICTIONARY STYLES */
+        .dictionary-popup {
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transform-style: flat;
+            image-rendering: auto;
+        }
+
+        .definition-text {
+            font-family: 'EB Garamond', serif;
+            letter-spacing: -0.015em;
+            font-weight: 800; /* Extra bold as requested */
+            font-size: 1.2rem;
+            line-height: 1.35;
+            color: #000000;
+            -webkit-font-smoothing: antialiased;
+            text-rendering: geometricPrecision;
+        }
+
+        .dictionary-title {
+            font-family: 'EB Garamond', serif;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #000000;
+        }
+
+        .dictionary-phonetic {
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            color: #64748b;
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #e5e1d7; }
+        ::-webkit-scrollbar-thumb { background: #bab29d; border: 2px solid #e5e1d7; border-radius: 10px; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "pdfjs-dist": "https://esm.sh/pdfjs-dist@3.11.174",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom/": "https://esm.sh/react-dom@18.2.0/",
+    "@google/genai": "https://esm.sh/@google/genai"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
