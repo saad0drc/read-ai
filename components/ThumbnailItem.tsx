@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from 'react';
 
 interface ThumbnailItemProps {
@@ -52,13 +51,13 @@ const ThumbnailItem: React.FC<ThumbnailItemProps> = ({ pdfDoc, pageNumber, isAct
     <div 
       ref={containerRef}
       onClick={() => onClick(pageNumber)}
-      className={`group flex flex-col items-center gap-2 p-2 cursor-pointer transition-all ${isActive ? 'bg-blue-50' : 'hover:bg-slate-50'}`}
+      className={`group flex flex-col items-center gap-2 p-3 cursor-pointer transition-all rounded-xl ${isActive ? 'bg-blue-50 dark:bg-blue-900/20' : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'}`}
     >
       <div className="relative">
-        <div className={`border-2 transition-all ${isActive ? 'border-blue-600 shadow-md scale-105' : 'border-transparent shadow-sm group-hover:border-slate-300'}`}>
-          <canvas ref={canvasRef} className="block w-24 bg-white" />
+        <div className={`border-2 transition-all rounded overflow-hidden ${isActive ? 'border-blue-600 shadow-xl scale-105' : 'border-transparent shadow-sm group-hover:border-slate-300 dark:group-hover:border-slate-600'}`}>
+          <canvas ref={canvasRef} className="block w-24 bg-white dark:bg-slate-800" />
         </div>
-        <div className={`absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold shadow-sm ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-600'}`}>
+        <div className={`absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black shadow-lg ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}`}>
           {pageNumber}
         </div>
       </div>

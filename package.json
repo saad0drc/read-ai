@@ -1,5 +1,5 @@
 {
-  "name": "readai",
+  "name": "readai-v1.2.0",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -11,8 +11,7 @@
   "dependencies": {
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "pdfjs-dist": "3.11.174",
-    "@google/genai": "latest"
+    "pdfjs-dist": "3.11.174"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
